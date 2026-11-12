@@ -1,0 +1,152 @@
+{
+  "fit": {
+    "u": 179982.6338576507,
+    "v": 5.537444402544833,
+    "coarse_u": 179982.6338576507,
+    "coarse_v": 5.537444402544833,
+    "r0_mm_at_bit": 23.99168509322484,
+    "pitch_um_at_bit": 0.7381413388592263,
+    "bit_nm_assumed": 133.3,
+    "note": "angles depend only on u and v; any bit length with r0 = u*b and pitch = v*b gives the same image",
+    "dis_equivalent": {
+      "bit_nm": 133.3,
+      "inner_radius_mm": 23.99168509322484,
+      "outer_radius_mm_for_total_sectors": {
+        "2295104": 57.936039920986715,
+        "2298496": 57.97150004411791
+      },
+      "note": "DiscImageStudio builds its spiral from inner radius, outer radius and track length (total sectors x 38688 x bit); use the outer radius for your disc's sector count"
+    },
+    "angle_span_mm": [
+      24.0,
+      58.0
+    ],
+    "nominal_error_deg": 14600.885768485097,
+    "angle_sigma_deg": 1.4714155253719623,
+    "u_sigma": 0.1823056998015735,
+    "v_sigma": 6.418956654126245e-06,
+    "measured_span_mm": [
+      33.428,
+      45.914
+    ],
+    "largest_gap_mm": [
+      34.72,
+      39.01
+    ],
+    "state_check": {
+      "verdict": "inconclusive",
+      "tolerance_deg": 0.25,
+      "sigmas": 3.5,
+      "points": [
+        {
+          "lba": 471680,
+          "radius_mm": 33.87,
+          "phase_first_deg": 29.101,
+          "phase_again_deg": 29.156,
+          "period_first_ms": 16.74066,
+          "change_deg": 0.055,
+          "sigma_deg": 0.344,
+          "period_again_ms": 16.74252
+        },
+        {
+          "lba": 780928,
+          "radius_mm": 39.01,
+          "phase_first_deg": 195.62,
+          "phase_again_deg": 195.65,
+          "period_first_ms": 16.74119,
+          "change_deg": 0.03,
+          "sigma_deg": 0.387,
+          "period_again_ms": 16.74358
+        },
+        {
+          "lba": 1240208,
+          "radius_mm": 45.59,
+          "phase_first_deg": 92.277,
+          "phase_again_deg": 93.339,
+          "period_first_ms": 16.7416,
+          "change_deg": 1.062,
+          "sigma_deg": 0.456,
+          "period_again_ms": 16.74296
+        }
+      ],
+      "mean_change_deg": 0.29,
+      "mean_sigma_deg": 0.224
+    },
+    "angle_sigma_measured_span_deg": 0.2655761802095209,
+    "completion_status": "target_reached",
+    "failed_candidates": [],
+    "angle_sigma_full_disc_deg": 1.9256459117704496,
+    "c_deg": -0.07770671046666253,
+    "chi2_per_dof": 1.8267839054014057,
+    "residual_rms_deg": 0.6668696971144068,
+    "period_ms": 16.742964747843285,
+    "reference_lba": 1264720
+  },
+  "cache": {
+    "lba": 980992,
+    "sectors": 1,
+    "plain": {
+      "n": 40,
+      "p50_us": 968.1,
+      "p95_us": 3110.2,
+      "p99_us": 263027.2,
+      "min_us": 844.3,
+      "max_us": 263027.2,
+      "failed": 0
+    },
+    "fua": {
+      "n": 40,
+      "p50_us": 915.2,
+      "p95_us": 1197.7,
+      "p99_us": 60179.1,
+      "min_us": 790.8,
+      "max_us": 60179.1,
+      "failed": 0
+    },
+    "after_flush": {
+      "n": 40,
+      "p50_us": 135014.5,
+      "p95_us": 138789.1,
+      "p99_us": 141190.5,
+      "min_us": 93178.6,
+      "max_us": 141190.5,
+      "failed": 0
+    },
+    "plain_served_from_cache": true,
+    "fua_reads_media": false,
+    "flush_then_read_media": true,
+    "strategy": "flush"
+  },
+  "setup": {
+    "profile": "0x0010",
+    "profile_name": "DVD-ROM",
+    "family": "dvd",
+    "block_sectors": 16,
+    "sectors_per_read": 1,
+    "last_lba": 1962015,
+    "capacity_source": "read capacity",
+    "first_track_audio": false,
+    "read_method": "read12"
+  },
+  "identity": {
+    "drive": "HL-DT-ST DVDRAM GUE0N",
+    "firmware": "T.02",
+    "disc": "MCC 02RG20"
+  },
+  "set_cd_speed": {
+    "requested_kBps": 5540,
+    "pure_cav": false,
+    "status": 0,
+    "sense": ""
+  },
+  "rotation_check": {
+    "inner_lba": 447168,
+    "outer_lba": 1264720,
+    "period_ms": [
+      40.88176474060957,
+      40.883369253033756
+    ],
+    "ratio": 1.0000392476311717,
+    "expected_clv": 1.3738039916692986
+  }
+}

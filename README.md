@@ -81,18 +81,16 @@ silk, full error diffusion), adapted for faces.
 
 ## Linux support for disc-probe
 
-`linux-support/linux_sg.py` is a ctypes `SG_IO` transport with the same API as disc-probe's
-`SptiDevice`. `disc-probe-linux.patch` hooks it into `__main__.py` and `guide.py`; it was made
-against disc-probe commit `85edf8e`.
+**Use current disc-probe `main`.** It has its own Linux `SG_IO` backend (`discprobe/sg.py`, PR #30),
+which we tested on the GUE0N (`sg_selftest`, `list`, `info` and a full `geo` run all work with
+`--drive /dev/sr0`; run in `geometry/raw-geo-runs/geo-sr0-20261112-203750-upstream-main-c25dfac/`).
+That run still measured the ~103° raw twist, confirming the +16-sector lag is the drive itself.
 
-```bash
-cd disc-probe
-git apply ../dvdr-portrait-etching/linux-support/disc-probe-linux.patch
-cp ../dvdr-portrait-etching/linux-support/linux_sg.py discprobe/
-python -m discprobe geo --drive /dev/sr0 ...
-```
-
+`linux-support/` keeps our earlier ctypes transport and patch (against commit `85edf8e`) for reference only.
 You need read/write access to `/dev/sr0` (the `cdrom` group, or root).
+
+Note: current `geo` only measures sectors of random data, so re-measure on a disc burned with
+random data (e.g. `python -m discprobe random`), not on a picture disc.
 
 ## Workflow
 
