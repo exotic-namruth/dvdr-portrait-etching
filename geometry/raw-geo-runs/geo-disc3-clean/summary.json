@@ -1,0 +1,41 @@
+{
+  "fit": {
+    "u": 179983.29048114797,
+    "v": 5.537417250116632,
+    "coarse_u": 179983.29048114797,
+    "coarse_v": 5.537417250116632,
+    "r0_mm_at_bit": 23.991772621137027,
+    "pitch_um_at_bit": 0.7381377194405472,
+    "bit_nm_assumed": 133.3,
+    "note": "angles depend only on u and v; any bit length with r0 = u*b and pitch = v*b gives the same image",
+    "dis_equivalent": {
+      "bit_nm": 133.3,
+      "inner_radius_mm": 23.991772621137027,
+      "outer_radius_mm_for_total_sectors": {
+        "2295104": 57.93595848245112,
+        "2298496": 57.97141848157384
+      },
+      "note": "DiscImageStudio builds its spiral from inner radius, outer radius and track length (total sectors x 38688 x bit); use the outer radius for your disc's sector count"
+    },
+    "angle_span_mm": [
+      24.0,
+      58.0
+    ],
+    "nominal_error_deg": 14599.772523572667,
+    "angle_sigma_deg": 0.8954211575664502,
+    "u_sigma": 0.09233518496843017,
+    "v_sigma": 3.8979678975322735e-06,
+    "measured_span_mm": [
+      25.672,
+      54.216
+    ],
+    "angle_sigma_measured_span_deg": 0.7518194148624523,
+    "completion_status": "target_reached",
+    "failed_candidates": [],
+    "c_deg": 0.23044589154138165,
+    "chi2_per_dof": 7.087940410599161,
+    "residual_rms_deg": 1.3019192073270407,
+    "period_ms": 16.75023050830358,
+    "reference_lba": 1400000
+  }
+}

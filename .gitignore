@@ -1,0 +1,7 @@
+# large or personal outputs - never commit
+*.iso
+*.npy
+*.jpg
+*.jpeg
+*.png
+__pycache__/

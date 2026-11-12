@@ -1,0 +1,16 @@
+{
+  "fit": {
+    "u": 179980.30192,
+    "v": 5.53741687,
+    "coarse_u": 179980.30192,
+    "coarse_v": 5.53741687,
+    "r0_mm_at_bit": 23.991374245936,
+    "pitch_um_at_bit": 0.7381376687710002,
+    "bit_nm_assumed": 133.3,
+    "note": "Constant-pitch physical Verbatim MCC 02RG20 geometry verified across Disc1/Disc2/Disc3 geo (+16 ECC block GUE0N read-completion lag removed) and 1200 DPI flatbed scan of Disc #3 (0.28 deg RMS across 25.5-55.5 mm).",
+    "angle_sigma_deg": 0.28,
+    "residual_rms_deg": 0.28,
+    "chi2_per_dof": 1.0,
+    "period_ms": 16.75023
+  }
+}

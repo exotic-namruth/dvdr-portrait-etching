@@ -1,0 +1,93 @@
+diff --git a/discprobe/__main__.py b/discprobe/__main__.py
+index 6707eb5..b5862fb 100644
+--- a/discprobe/__main__.py
++++ b/discprobe/__main__.py
+@@ -87,13 +87,13 @@ def _image_ready(args, preview: str, design=None) -> None:
+ 
+ 
+ def _need_windows() -> None:
+-    if sys.platform != "win32":
++    if sys.platform != "win32" and not sys.platform.startswith("linux"):
+         sys.exit(guide.PORTS)
+ 
+ 
+ def _choose_drive(args) -> None:
+     """At a terminal a missing --drive can be worked out."""
+-    if args.drive or sys.platform != "win32" or not ui.term().interactive:
++    if args.drive or not (sys.platform == "win32" or sys.platform.startswith("linux")) or not ui.term().interactive:
+         return
+     drives = guide.optical_drives()
+     if len(drives) == 1:
+@@ -105,11 +105,15 @@ def _choose_drive(args) -> None:
+         print("Optical drives: " + "  ".join(drives))
+         while args.drive not in drives:
+             try:
+-                answer = input(i18n.tr(f"Which drive? [{drives[0]}] ")).strip().upper()
++                answer = input(i18n.tr(f"Which drive? [{drives[0]}] ")).strip()
+             except EOFError:
+                 sys.exit("no drive chosen")
+             answer = answer or drives[0]
+-            args.drive = answer if answer.endswith(":") else answer + ":"
++            if sys.platform == "win32":
++                answer = answer.upper()
++                args.drive = answer if answer.endswith(":") else answer + ":"
++            else:
++                args.drive = answer
+ 
+ 
+ def _open(args):
+@@ -121,8 +125,15 @@ def _open(args):
+                         cd_read_offset_bytes=getattr(args, "read_offset_bytes", 0.0))
+     _choose_drive(args)
+     if not args.drive:
+-        sys.exit("give --drive E: (see `python -m discprobe list`) or --sim cav|clv|cav-nofua")
++        default_dev = "/dev/sr0" if sys.platform.startswith("linux") else "E:"
++        sys.exit(f"give --drive {default_dev} (see `python -m discprobe list`) or --sim cav|clv|cav-nofua")
+     _need_windows()
++    if sys.platform.startswith("linux"):
++        from .linux_sg import LinuxSgDevice
++        try:
++            return LinuxSgDevice(args.drive)
++        except OSError as e:
++            sys.exit(f"{_reason(e)}. Optical drives here: {' '.join(guide.optical_drives()) or 'none'}")
+     transport = getattr(args, "transport", "auto")
+     if transport != "imapi":
+         from .spti import SptiDevice
+@@ -270,7 +281,10 @@ def cmd_info(args):
+ def cmd_timing(args):
+     if not args.sim:
+         _need_windows()
+-        from .spti import raise_priority
++        if sys.platform.startswith("linux"):
++            from .linux_sg import raise_priority
++        else:
++            from .spti import raise_priority
+         if not raise_priority():
+             print("note: could not raise process priority")
+     dev = _open(args)
+@@ -463,7 +477,10 @@ def cmd_geo(args):
+                   if r["texture"].upper() == args.texture.upper()]
+     if not args.sim:
+         _need_windows()
+-        from .spti import raise_priority
++        if sys.platform.startswith("linux"):
++            from .linux_sg import raise_priority
++        else:
++            from .spti import raise_priority
+         raise_priority()
+     dev = _open(args)
+     _check_disc(dev, args)
+diff --git a/discprobe/guide.py b/discprobe/guide.py
+index dcc255b..aa5e09b 100644
+--- a/discprobe/guide.py
++++ b/discprobe/guide.py
+@@ -332,6 +332,9 @@ def missing_packages() -> list[str]:
+ 
+ 
+ def optical_drives() -> list[str]:
++    if sys.platform.startswith("linux"):
++        from .linux_sg import list_optical_drives
++        return list_optical_drives()
+     if sys.platform != "win32":
+         return []
+     from .spti import list_optical_drives

@@ -1,0 +1,104 @@
+{
+  "fit": {
+    "u": 179983.50597522294,
+    "v": 5.5374108318154525,
+    "coarse_u": 179983.50597522294,
+    "coarse_v": 5.5374108318154525,
+    "r0_mm_at_bit": 23.99180134649722,
+    "pitch_um_at_bit": 0.7381368638809999,
+    "bit_nm_assumed": 133.3,
+    "note": "angles depend only on u and v; any bit length with r0 = u*b and pitch = v*b gives the same image",
+    "dis_equivalent": {
+      "bit_nm": 133.3,
+      "inner_radius_mm": 23.991801346497223,
+      "outer_radius_mm_for_total_sectors": {
+        "2295104": 57.9359425595468,
+        "2298496": 57.971402527320905
+      },
+      "note": "DiscImageStudio builds its spiral from inner radius, outer radius and track length (total sectors x 38688 x bit); use the outer radius for your disc's sector count"
+    },
+    "angle_span_mm": [
+      24.0,
+      58.0
+    ],
+    "nominal_error_deg": 14597.212327590549,
+    "angle_sigma_deg": 0.8731172887326448,
+    "u_sigma": 0.0635114707563855,
+    "v_sigma": 2.265109393012983e-06,
+    "measured_span_mm": [
+      26.397,
+      56.933
+    ],
+    "angle_sigma_measured_span_deg": 0.6865125613209332,
+    "completion_status": "target_reached",
+    "failed_candidates": [
+      530752
+    ],
+    "c_deg": 0.8551302344642172,
+    "chi2_per_dof": 12.282095496705288,
+    "residual_rms_deg": 4.476659794078924,
+    "period_ms": 16.753808398276803,
+    "reference_lba": 1150000
+  },
+  "cache": {
+    "lba": 1148624,
+    "sectors": 1,
+    "plain": {
+      "n": 40,
+      "p50_us": 1037.4,
+      "p95_us": 1967.1,
+      "p99_us": 347601.9,
+      "min_us": 866.4,
+      "max_us": 347601.9,
+      "failed": 0
+    },
+    "fua": {
+      "n": 40,
+      "p50_us": 1000.4,
+      "p95_us": 1688.2,
+      "p99_us": 89355.7,
+      "min_us": 872.6,
+      "max_us": 89355.7,
+      "failed": 0
+    },
+    "after_flush": {
+      "n": 40,
+      "p50_us": 142456.9,
+      "p95_us": 165109.8,
+      "p99_us": 167357.1,
+      "min_us": 124324.8,
+      "max_us": 167357.1,
+      "failed": 0
+    },
+    "plain_served_from_cache": true,
+    "fua_reads_media": false,
+    "flush_then_read_media": true,
+    "strategy": "flush"
+  },
+  "setup": {
+    "profile": "0x0010",
+    "profile_name": "DVD-ROM",
+    "family": "dvd",
+    "block_sectors": 16,
+    "sectors_per_read": 1,
+    "last_lba": 2297279,
+    "first_track_audio": false,
+    "read_method": "read12"
+  },
+  "identity": {
+    "drive": "HL-DT-ST DVDRAM GUE0N",
+    "firmware": "T.02",
+    "disc": "MCC 02RG20"
+  },
+  "set_cd_speed": null,
+  "rotation_check": {
+    "inner_lba": 100000,
+    "outer_lba": 2199984,
+    "period_ms": [
+      25.042368545684916,
+      25.043933462018597
+    ],
+    "ratio": 1.0000624907476634,
+    "expected_clv": 2.158083096231397
+  }
+}
