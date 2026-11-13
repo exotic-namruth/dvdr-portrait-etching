@@ -66,7 +66,7 @@ What worked (disc #5, reported as clearly more visible than disc #4):
 | Grey mix 0.55 R + 0.35 G + 0.10 B ("red filter") | skin glows, while hair, eyes and lips stay dark |
 | Clarity (unsharp, σ 12 px, 0.55) plus fine unsharp (σ 1 px, 1.1) | depth plus edge snap |
 | Levels: hair → solid `A5`, highlights → solid `92`, gamma 1.25, soft highlight knee | large solid areas give depth, and the knee avoids blotchy highlights |
-| **Error diffusion on a polar grid, 0.03 mm radial × 0.08 mm along-track** | each light cell is a ~38-byte run of `92`, i.e. a coherent grating that diffracts brightly, while radial detail stays finer than 0.04 mm |
+| Error diffusion on a polar grid, 0.03 mm radial × 0.08 mm along-track | the idea was longer coherent runs of `92` = brighter glow. **The strip test below did not confirm this**: plain 0.02 mm Floyd–Steinberg was as bright or brighter. The tone curve above is what made the difference. |
 | Frame the face clear of the rim and the 24 mm hole | eyes at r ≈ 55 mm, chin at r ≈ 27 mm |
 
 Design metrics from `tools/design_metrics.py`:
@@ -78,6 +78,25 @@ Design metrics from `tools/design_metrics.py`:
 
 This follows the tone pipeline that disc-probe used for its Qingming scroll disc (solid ink and
 silk, full error diffusion), adapted for faces.
+
+### Strip test: does a longer along-track dither cell glow brighter? (No clear effect)
+
+`tools/strip_test.py` makes a disc where each variant is a **ring** (so every glowing wedge shows all
+of them at once): plain 0.02 mm Floyd–Steinberg (`FS20`), polar error diffusion with 0.02 / 0.05 /
+0.08 / 0.15 mm along-track cells (`P20`…`P150`, 0.02 mm radial), and solid `92` / `A5` references.
+There are two groups with the order shuffled, and grey levels of 25 / 50 / 75 % stepping every 15°.
+`tools/strip_measure.py` fits a photo to the ring layout and ranks the variants along each glowing
+radial line (1 = brightest of five). GUE0N, MCC 02RG20, 4x, three handheld phone photos:
+
+| mean rank | FS20 | P20 | P50 | P80 | P150 |
+|---|---|---|---|---|---|
+| inner 25–40 mm (3 photos) | 3.88 / 2.74 / **2.50** | 3.08 / 3.50 / 2.80 | 3.25 / 2.95 / 2.80 | **2.03** / **2.68** / 2.75 | 2.76 / 3.13 / 4.15 |
+| outer 42–57 mm (3 photos) | **2.29** / **2.00** / **1.33** | 4.22 / 4.00 / 4.44 | 2.82 / 2.72 / 3.44 | 2.75 / 2.62 / 2.22 | 2.91 / 3.66 / 3.56 |
+
+Longer cells did not win. Plain 0.02 mm dithering was best in every outer-group measurement. The
+outer `P20` ring sits at the disc edge (55–57 mm), which probably explains its last place. These are
+phone JPEGs with automatic processing, so only the ranks are meaningful, not the absolute values.
+**Takeaway: use plain fine dithering (more detail) and put the effort into the tone curve.**
 
 ## Linux support for disc-probe
 
@@ -120,7 +139,7 @@ Requirements: Python 3.8+, `numpy`, `opencv-python`, and disc-probe for steps 3�
 ## Open questions
 
 - 4x vs 8x on `MCC 02RG20`: is the A5/92 difference stronger at 8x write power? (not tested)
-- Is the along-track cell length (0.08 mm) optimal? Try 0.05–0.15 mm on one disc as test strips.
+- Repeat the strip test with RAW / fixed-exposure photos or a scan to get real brightness numbers, not just ranks.
 - Do other GUE0N firmware versions, or other slim LG drives, have the same +16-sector lag?
 
 Reports and measurements are welcome. Please open an issue.
