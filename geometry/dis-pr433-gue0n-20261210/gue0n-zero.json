@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 4,
+  "cdPresets": [],
+  "dvdPresets": [
+    {
+      "id": "user-dvd-c75e042dfe144e858bdf671d45655b39",
+      "displayName": "Automatic calibration",
+      "description": "Automatic calibration. Fit RMS 0.59°, independent RMS 1.64°. DVD completion offset: 0 sectors.",
+      "totalSectors": 2295104,
+      "innerRadiusMm": 23.991783452059533,
+      "outerRadiusMm": 57.935910594464005,
+      "channelBitLengthNm": 133.3,
+      "pitchLinear": 1.0808552190824755E-05,
+      "pitchQuadratic": -1.586202105013405E-05,
+      "pitchCubic": 0,
+      "usableSectors": 2295104
+    }
+  ],
+  "bluRayPresets": []
+}

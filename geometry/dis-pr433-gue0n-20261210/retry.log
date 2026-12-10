@@ -1,0 +1,26 @@
+retry start Thu Dec 10 12:30:33 PM IST 2026
+Timing: 0%
+Timing: 20%
+Timing: 40%
+Timing: 60%
+Timing: 80%
+error: 5540: unstable timing · 8310: unstable timing · 11080: unstable timing · 16620: unstable timing · 22160: unstable timing
+auto-calibrate retry exit 1
+== disc-probe timing control Thu Dec 10 12:31:08 PM IST 2026
+note: could not raise process priority
+Disc: DVD-ROM, last LBA 2295103, reading with read12
+Cache: plain p50 986.7 us, fua p50 994.1 us, after_flush p50 42341.0 us -> strategy flush
+Spindle steady: T = 16.739 ms (3584.5 rpm)
+Zone 0.05 (LBA 114752): T = 16.73963 ms (3584.31 rpm), jitter 92.61 us = 1.992 deg, coherence 0.9989
+Zone 0.50 (LBA 1147536): T = 16.74181 ms (3583.84 rpm), jitter 82.2 us = 1.768 deg, coherence 0.997
+Zone 0.95 (LBA 2180336): T = 16.73809 ms (3584.64 rpm), jitter 118.49 us = 2.549 deg, coherence 0.9956
+Rotation: CAV
+Target 0.15 (LBA 344256): phase 241.982 deg +/- 0.278 (single-shot std 1.756, n=40), ref jitter 2.134 deg
+Target 0.35 (LBA 803280): phase 288.144 deg +/- 0.23 (single-shot std 1.437, n=39), ref jitter 3.372 deg
+Target 0.55 (LBA 1262304): phase 306.056 deg +/- 0.301 (single-shot std 1.905, n=40), ref jitter 2.671 deg
+Target 0.75 (LBA 1721312): phase 114.229 deg +/- 0.245 (single-shot std 1.528, n=39), ref jitter 2.893 deg
+Target 0.95 (LBA 2180336): phase 90.454 deg +/- 0.172 (single-shot std 1.072, n=39), ref jitter 2.075 deg
+Raw events and summary: ~/disc-probe-main/results/timing-sr0-20261210-123313
+timing exit 0
+end Thu Dec 10 12:33:13 PM IST 2026
+DONE

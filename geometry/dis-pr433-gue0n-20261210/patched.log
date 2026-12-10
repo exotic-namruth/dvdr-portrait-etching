@@ -1,0 +1,83 @@
++ cd ~/dis-pr433
++ git checkout -q -B local-keep-speed pr433
++ F=extensions/AutoCalibration/Core/TimingCalibrator.cs
++ python3 - extensions/AutoCalibration/Core/TimingCalibrator.cs
++ git -c user.name=local -c user.email=local@localhost commit -q -am 'LOCAL DIAGNOSTIC: DIS_KEEP_DRIVE_SPEED=1 skips SET CD SPEED'
+warning: in the working copy of 'extensions/AutoCalibration/Core/TimingCalibrator.cs', LF will be replaced by CRLF the next time Git touches it
++ git diff pr433 local-keep-speed
+diff --git a/extensions/AutoCalibration/Core/TimingCalibrator.cs b/extensions/AutoCalibration/Core/TimingCalibrator.cs
+index 5236973..af65ab2 100644
+--- a/extensions/AutoCalibration/Core/TimingCalibrator.cs
++++ b/extensions/AutoCalibration/Core/TimingCalibrator.cs
+@@ -162,7 +162,10 @@ public static partial class TimingCalibrator
+                 report?.Invoke(new("Timing", 100.0 * index / speeds.Length));
+                 try
+                 {
+-                    drive.SetReadSpeed(speed);
++                    // LOCAL DIAGNOSTIC (not in PR #433): DIS_KEEP_DRIVE_SPEED=1 leaves the drive's
++                    // speed as is; the GUE0N drops out of CAV after any SET CD SPEED.
++                    if (Environment.GetEnvironmentVariable("DIS_KEEP_DRIVE_SPEED") != "1")
++                        drive.SetReadSpeed(speed);
+                 }
+                 catch (NotSupportedException)
+                 {
++ set +x
+publish exit 0
+== restore drive: disc-probe timing --speed 22160 Thu Dec 10 12:36:07 PM IST 2026
+Spindle steady: T = 12.774 ms (4696.9 rpm)
+Zone 0.05 (LBA 114752): T = 13.68801 ms (4383.4 rpm), jitter 2168.54 us = 57.033 deg, coherence 0.6741
+Zone 0.50 (LBA 1147536): T = 14.68842 ms (4084.85 rpm), jitter 1792.54 us = 43.933 deg, coherence 0.6372
+Zone 0.95 (LBA 2180336): T = 15.81807 ms (3793.13 rpm), jitter 105.3 us = 2.397 deg, coherence 0.8157
+Rotation: mixed (P-CAV / Z-CLV?)
+Rotation is mixed (P-CAV / Z-CLV?), not CAV, so the phase test would not give disc angles; skipping it. Try another --speed, or pass --force to run it anyway.
+== patched auto-calibrate Thu Dec 10 12:36:39 PM IST 2026
+Timing: 0%
+Timing: 100%
+Measure: 0%
+Measure: 5%
+Measure: 9%
+Measure: 14%
+Measure: 18%
+Measure: 23%
+Measure: 27%
+Measure: 32%
+Measure: 36%
+Measure: 41%
+Measure: 45%
+Measure: 50%
+Measure: 55%
+Measure: 59%
+Measure: 64%
+Measure: 68%
+Measure: 73%
+Measure: 77%
+Measure: 82%
+Measure: 86%
+Measure: 91%
+Measure: 95%
+Measure: 98%
+RepeatCheck: 0%
+RepeatCheck: 33%
+RepeatCheck: 67%
+RepeatCheck: 100%
+Fit
+Linux SG_IO, 5540 kB/s, 3584 RPM, Flush, 22 samples. Fit RMS 0.59°, independent RMS 1.64°. Saved ~/dis_test/gue0n-zero.json. DVD completion offset: 0 sectors. Measurement: ~/dis_test/gue0n.dvd-offset.json.
+auto-calibrate exit 0
+Refitted at +16 sectors. Fit RMS 0.59°, independent RMS 1.64°. Saved ~/dis_test/gue0n-plus16.json.
+refit exit 0
+total 48
+drwxr-xr-x. 1 user user  242 Dec 10 12:40 .
+drwx------. 1 user user 2234 Dec 10 12:36 ..
+-rw-r--r--. 1 user user 4309 Dec 10 12:40 gue0n.dvd-offset.json
+-rw-r--r--. 1 user user  624 Dec 10 12:40 gue0n-plus16.json
+-rw-r--r--. 1 user user  624 Dec 10 12:40 gue0n-zero.json
+-rw-r--r--. 1 user user 2899 Dec 10 12:40 patched.log
+-rw-r--r--. 1 user user 2157 Dec 10 12:35 patched.sh
+-rw-r--r--. 1 user user 1542 Dec 10 12:33 retry.log
+-rw-r--r--. 1 user user  862 Dec 10 12:30 retry.sh
+-rw-r--r--. 1 user user  380 Dec 10 12:29 run.log
+-rw-r--r--. 1 user user  558 Dec 10 12:28 run.sh
+-rw-r--r--. 1 user user  883 Dec 10 12:34 speed.log
+-rw-r--r--. 1 user user  399 Dec 10 12:34 speed.sh
+end Thu Dec 10 12:40:59 PM IST 2026
+DONE

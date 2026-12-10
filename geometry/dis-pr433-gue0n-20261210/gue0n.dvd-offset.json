@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "id": "093bbbc6-2de3-4226-939f-2a19bd93f5bf",
+  "capturedAt": "2026-12-10T12:40:58.842554+05:30",
+  "driveName": "/dev/sr0",
+  "transport": "Linux SG_IO",
+  "usableSectors": 2295104,
+  "measurement": {
+    "family": 0,
+    "completionOffsetSectors": 0,
+    "referenceSector": 1147552,
+    "geometry": {
+      "totalSectors": 2295104,
+      "innerRadiusMm": 23.991783452059533,
+      "outerRadiusMm": 57.935910594464005,
+      "pitchLinear": 1.0808552190824755E-05,
+      "pitchQuadratic": -1.586202105013405E-05,
+      "pitchCubic": 0,
+      "fitRmsDeg": 0.5939664599157528,
+      "repeatErrorDeg": 1.6413108087573995,
+      "minMeasuredRadiusMm": 25.234726199752547,
+      "maxMeasuredRadiusMm": 56.91908586546184,
+      "points": 22,
+      "rotation": {
+        "speedKbps": 5540,
+        "cacheMode": "Flush",
+        "rpm": 3584.0713283911036,
+        "worstJitterDeg": 4.996204026931365,
+        "periodSpreadPercent": 0.006434760012690414
+      }
+    },
+    "fitPoints": [
+      {
+        "sector": 1147632,
+        "angleDegrees": 533.1117553792585,
+        "sigmaDegrees": 0.34133964676192524
+      },
+      {
+        "sector": 1147456,
+        "angleDegrees": -640.5032136154601,
+        "sigmaDegrees": 0.28911627529647166
+      },
+      {
+        "sector": 1147712,
+        "angleDegrees": 1065.3881604126627,
+        "sigmaDegrees": 0.4019027641491838
+      },
+      {
+        "sector": 1147376,
+        "angleDegrees": -1173.9433708505653,
+        "sigmaDegrees": 0.34908831394776435
+      },
+      {
+        "sector": 1147872,
+        "angleDegrees": 2132.23041932671,
+        "sigmaDegrees": 0.38644526231312754
+      },
+      {
+        "sector": 1147216,
+        "angleDegrees": -2239.162549569965,
+        "sigmaDegrees": 0.24931958992348663
+      },
+      {
+        "sector": 1148192,
+        "angleDegrees": 4262.6320550049895,
+        "sigmaDegrees": 0.5876396727614108
+      },
+      {
+        "sector": 1146896,
+        "angleDegrees": -4372.186417889434,
+        "sigmaDegrees": 0.36146277569141827
+      },
+      {
+        "sector": 1148848,
+        "angleDegrees": 8633.812415105049,
+        "sigmaDegrees": 0.23528473586264054
+      },
+      {
+        "sector": 1146240,
+        "angleDegrees": -8744.70103132867,
+        "sigmaDegrees": 0.29302604167541824
+      },
+      {
+        "sector": 1137872,
+        "angleDegrees": -64603.0036413796,
+        "sigmaDegrees": 0.446555595447326
+      },
+      {
+        "sector": 1109456,
+        "angleDegrees": -255374.5475699995,
+        "sigmaDegrees": 0.38404842846802906
+      },
+      {
+        "sector": 1234096,
+        "angleDegrees": 569224.8044783787,
+        "sigmaDegrees": 0.4945871144171369
+      },
+      {
+        "sector": 1647152,
+        "angleDegrees": 3106183.356227117,
+        "sigmaDegrees": 0.7410477246096152
+      },
+      {
+        "sector": 443808,
+        "angleDegrees": -5351883.781029915,
+        "sigmaDegrees": 0.6590261100015019
+      },
+      {
+        "sector": 2198704,
+        "angleDegrees": 6134609.864129353,
+        "sigmaDegrees": 0.6590130731630113
+      },
+      {
+        "sector": 50480,
+        "angleDegrees": -9318318.062059166,
+        "sigmaDegrees": 0.4013174797551189
+      },
+      {
+        "sector": 2168432,
+        "angleDegrees": 5977012.9926554905,
+        "sigmaDegrees": 0.4164183227786697
+      },
+      {
+        "sector": 776640,
+        "angleDegrees": -2631849.826787686,
+        "sigmaDegrees": 0.5813068535523064
+      },
+      {
+        "sector": 80736,
+        "angleDegrees": -8968998.418415949,
+        "sigmaDegrees": 0.7312891517275043
+      },
+      {
+        "sector": 110992,
+        "angleDegrees": -8629065.313430304,
+        "sigmaDegrees": 0.6019954414443328
+      },
+      {
+        "sector": 1896128,
+        "angleDegrees": 4516718.790307088,
+        "sigmaDegrees": 0.5287694902511537
+      }
+    ],
+    "verificationPoints": [
+      {
+        "sector": 390160,
+        "angleDegrees": 62.22396116660036,
+        "sigmaDegrees": 0.3654675716084389
+      },
+      {
+        "sector": 1468864,
+        "angleDegrees": 85.91772326876406,
+        "sigmaDegrees": 0.43081589045083213
+      },
+      {
+        "sector": 2042640,
+        "angleDegrees": 103.45559675395032,
+        "sigmaDegrees": 0.23423008157080064
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+== timing --speed 5540 Thu Dec 10 12:34:18 PM IST 2026
+note: could not raise process priority
+Disc: DVD-ROM, last LBA 2295103, reading with read12
+Cache: plain p50 914.1 us, fua p50 938.5 us, after_flush p50 50547.1 us -> strategy flush
+Spindle steady: T = 12.776 ms (4696.2 rpm)
+Zone 0.05 (LBA 114752): T = 93.52327 ms (641.55 rpm), jitter 13114.07 us = 50.48 deg, coherence 0.6994
+Zone 0.50 (LBA 1147536): T = 14.68507 ms (4085.78 rpm), jitter 691.44 us = 16.951 deg, coherence 0.6459
+Zone 0.95 (LBA 2180336): T = 15.81618 ms (3793.58 rpm), jitter 193.39 us = 4.402 deg, coherence 0.8121
+Rotation: mixed (P-CAV / Z-CLV?)
+Rotation is mixed (P-CAV / Z-CLV?), not CAV, so the phase test would not give disc angles; skipping it. Try another --speed, or pass --force to run it anyway.
+Raw events and summary: ~/disc-probe-main/results/timing-sr0-20261210-123450
+exit 0
+DONE

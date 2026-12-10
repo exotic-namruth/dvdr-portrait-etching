@@ -1,0 +1,16 @@
+diff --git a/extensions/AutoCalibration/Core/TimingCalibrator.cs b/extensions/AutoCalibration/Core/TimingCalibrator.cs
+index 5236973..af65ab2 100644
+--- a/extensions/AutoCalibration/Core/TimingCalibrator.cs
++++ b/extensions/AutoCalibration/Core/TimingCalibrator.cs
+@@ -162,7 +162,10 @@ public static partial class TimingCalibrator
+                 report?.Invoke(new("Timing", 100.0 * index / speeds.Length));
+                 try
+                 {
+-                    drive.SetReadSpeed(speed);
++                    // LOCAL DIAGNOSTIC (not in PR #433): DIS_KEEP_DRIVE_SPEED=1 leaves the drive's
++                    // speed as is; the GUE0N drops out of CAV after any SET CD SPEED.
++                    if (Environment.GetEnvironmentVariable("DIS_KEEP_DRIVE_SPEED") != "1")
++                        drive.SetReadSpeed(speed);
+                 }
+                 catch (NotSupportedException)
+                 {
